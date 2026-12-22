@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { businessProfileStyles, iconColors, customStyles } from '../assets/dummyStyles'
-import { useAuth, useUser } from '@clerk/clerk-react'
+import { useAuth, useUser } from '@clerk/react'
 
 /* ---------- API BASE ---------- */
 const API_BASE = window.location.origin;
@@ -114,13 +114,10 @@ const BusinessProfile = () => {
     signature: null,
   });
 
-  // helper: safely get token (tries forceRefresh once)
   async function getAuthToken() {
     if (typeof getToken !== "function") return null;
     try {
-      let t = await getToken({ template: "default" }).catch(() => null);
-      if (!t) t = await getToken({ forceRefresh: true }).catch(() => null);
-      return t;
+      return await getToken();
     } catch {
       return null;
     }

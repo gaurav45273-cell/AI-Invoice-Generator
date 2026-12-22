@@ -1,7 +1,7 @@
 import React from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Home from './pages/Home';
-import { RedirectToSignIn, SignedIn, SignedOut } from '@clerk/clerk-react';
+import { RedirectToSignIn, Show } from '@clerk/react';
 import AppShell from './components/AppShell';
 import Dashboard from './pages/Dashboard';
 import CreateInvoice from './pages/CreateInvoice';
@@ -12,12 +12,12 @@ import NotFound from './pages/NotFound';
 
 const ClerkProtected = ({ children }) => (
   <>
-    <SignedIn>
+    <Show when="signed-in">
       {children}
-    </SignedIn>
-    <SignedOut>
+    </Show>
+    <Show when="signed-out">
       <RedirectToSignIn />
-    </SignedOut>
+    </Show>
   </>
 );
 

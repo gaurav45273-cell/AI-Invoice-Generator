@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState, useMemo } from 'react'
 import { dashboardStyles } from '../assets/dummyStyles';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '@clerk/react';
 import KpiCard from '../components/KpiCard';
 import StatusBadge from '../components/StatusBadge';
 
@@ -143,11 +143,7 @@ const Dashboard = () => {
   const obtainToken = useCallback(async () => {
     if(typeof getToken !== 'function') return null;
     try {
-      let token = await getToken({template: "default"}).catch(() => null);
-      if(!token){
-        token = await getToken({forceRefresh: true}).catch(() => null);
-      }
-      return token;
+      return await getToken();
     } catch {
       return null;
     }

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { pricingStyles, pricingCardStyles } from '../assets/dummyStyles'
-import { SignedIn, SignedOut, useAuth, useClerk } from '@clerk/clerk-react';
+import { Show, useAuth, useClerk } from '@clerk/react';
 import { useNavigate } from 'react-router-dom';
 
 const PricingCard = ({
@@ -89,7 +89,7 @@ const PricingCard = ({
 
             {/* CTA area: show different button/label depending on auth state */}
             <div style={{ marginTop: 12 }}>
-                <SignedIn>
+                <Show when="signed-in">
                 <button
                     type="button"
                     onClick={() =>
@@ -117,9 +117,9 @@ const PricingCard = ({
                     {isPopular ? "Get Started" : "Choose Plan"}
                     </span>
                 </button>
-                </SignedIn>
+                </Show>
 
-                <SignedOut>
+                <Show when="signed-out">
                 <button
                     type="button"
                     onClick={() =>
@@ -138,7 +138,7 @@ const PricingCard = ({
                     Sign in to get started
                     </span>
                 </button>
-                </SignedOut>
+                </Show>
             </div>
             </div>
 
@@ -265,7 +265,7 @@ const Pricing = () => {
   function handleCtaClick (planMeta, flags = {} ){
     if(flags.openSignInFallback || !isSignedIn){
         if(clerk && typeof clerk.openSignIn === 'function'){
-            clerk.openSignIn({redirectUrl: "/app/create-invoice"});
+            clerk.openSignIn({forceRedirectUrl: "/app/create-invoice"});
         }
         else{
             navigate('/sign-in');

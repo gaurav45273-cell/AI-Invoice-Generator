@@ -1,6 +1,6 @@
 import React from 'react'
 import { heroStyles } from '../assets/dummyStyles'  
-import { SignedIn, SignedOut, useClerk } from '@clerk/clerk-react'
+import { Show, useClerk } from '@clerk/react'
 import { useNavigate } from 'react-router-dom'
 
 const Hero = () => {
@@ -59,7 +59,7 @@ const Hero = () => {
                     </div>
                     {/* CTA buttons */}
                     <div className={heroStyles.ctaContainer}>
-                        <SignedIn>
+                        <Show when="signed-in">
                             <button type='button' className={heroStyles.primaryButton} onClick={handleSignedInPrimary}>
                                 <div className={heroStyles.primaryButtonOverlay}></div>
                                 <span className={heroStyles.previewButtonText}>
@@ -75,9 +75,9 @@ const Hero = () => {
                                     <path d="M5 12h14m-7-7l7 7-7 7" />
                                 </svg>
                             </button>
-                        </SignedIn>
+                        </Show>
 
-                        <SignedOut>
+                        <Show when="signed-out">
                             <button type='button' onClick={handleSignedOutPrimary} className={heroStyles.primaryButton}>
                                 <span className={heroStyles.previewButtonText}>
                                     Start Creating Free 
@@ -92,7 +92,7 @@ const Hero = () => {
                                     <path d="M5 12h14m-7-7l7 7-7 7" />
                                 </svg>
                             </button>
-                        </SignedOut>
+                        </Show>
 
                         <a href="#features" className={heroStyles.secondaryButton}>
                             <span>Explore Features</span>

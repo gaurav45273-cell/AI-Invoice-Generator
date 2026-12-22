@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "@clerk/clerk-react";
+import { useAuth } from "@clerk/react";
 import { invoicePreviewStyles } from "../assets/dummyStyles";
 
 const API_BASE = window.location.origin;
@@ -172,9 +172,7 @@ export default function InvoicePreview() {
   const loc = useLocation();
   const navigate = useNavigate();
 
-  const { getToken, isSignedIn } = useAuth
-    ? useAuth()
-    : { getToken: null, isSignedIn: false };
+  const { getToken } = useAuth();
 
   const invoiceFromState = loc?.state?.invoice ?? null;
   const [invoice, setInvoice] = useState(() =>
@@ -195,10 +193,7 @@ export default function InvoicePreview() {
   const obtainToken = useCallback(async () => {
     if (typeof getToken !== "function") return null;
     try {
-      let token = await getToken({ template: "default" }).catch(() => null);
-      if (!token)
-        token = await getToken({ forceRefresh: true }).catch(() => null);
-      return token;
+      return await getToken();
     } catch {
       return null;
     }

@@ -4,7 +4,7 @@ import AiInvoiceModal from "../components/AiInvoiceModal";
 import GeminiIcon from "../components/GeminiIcon";
 import { useNavigate } from "react-router-dom";
 import { invoicesStyles } from "../assets/dummyStyles";
-import { useAuth } from "@clerk/clerk-react";
+import { useAuth } from "@clerk/react";
 
 const API_BASE = window.location.origin;
 
@@ -245,15 +245,10 @@ export default function InvoicesPage() {
   const navigate = useNavigate();
   const { getToken, isSignedIn } = useAuth();
 
-  // helper to obtain token (with a forceRefresh retry)
   const obtainToken = useCallback(async () => {
     if (typeof getToken !== "function") return null;
     try {
-      let token = await getToken({ template: "default" }).catch(() => null);
-      if (!token) {
-        token = await getToken({ forceRefresh: true }).catch(() => null);
-      }
-      return token;
+      return await getToken();
     } catch {
       return null;
     }

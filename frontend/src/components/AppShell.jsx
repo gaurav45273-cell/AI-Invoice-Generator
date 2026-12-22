@@ -2,7 +2,7 @@ import React, { useState,useEffect } from 'react'
 import { appShellStyles } from '../assets/dummyStyles'
 import logo from '../assets/logo.png'
 import { useNavigate, Link, NavLink, Outlet } from 'react-router-dom'
-import { useClerk, useUser } from '@clerk/clerk-react'
+import { useClerk, useUser } from '@clerk/react'
 
 
 const AppShell = () => {
